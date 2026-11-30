@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK Life Tools — AI Apps &amp; Smart Life Hacks</title>
+  <meta name="description" content="RK Life Tools builds AI-powered life hacks and smart tools to solve real youth challenges and make everyday life easier. Explore LawFrndChat, AdvFrnd, and U&Me." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b1a;
+      --bg-surface: #0e152e;
+      --bg-card: rgba(18, 26, 54, 0.78);
+      --bg-card-hover: rgba(25, 36, 72, 0.92);
+      --border: rgba(125, 165, 255, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text-primary: #f4f7ff;
+      --text-secondary: #a8b5d6;
+      --text-muted: #7886ab;
+      --cyan: #22d3ee;
+      --blue: #2563eb;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 22px 55px rgba(2, 6, 23, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(139, 92, 246, 0.18), transparent 60%),
+        radial-gradient(700px 450px at 50% 95%, rgba(236, 72, 153, 0.1), transparent 65%),
+        var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 11, 26, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #060a17;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #6366f1);
+      color: #050814;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.26);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #0b1437 0%, #1a1040 50%, #091d36 100%);
+      aspect-ratio: 16 / 9;
+      max-height: 410px;
+      width: 100%;
+    }
+
+    .hero-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 26, 0.05) 35%, rgba(7, 11, 26, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .hero-profile-bar {
+      position: relative;
+      margin: -56px auto 0;
+      width: calc(100% - 40px);
+      background: rgba(14, 21, 46, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .dev-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 420px;
+    }
+
+    .dev-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #22d3ee, #8b5cf6, #f59e0b);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .dev-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: #0a1026;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+    }
+
+    .dev-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .dev-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .dev-promo {
+      margin-top: 8px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 65ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Section Header */
+    section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      max-width: 58ch;
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.24));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .app-card.hidden {
+      display: none;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-icon.lawfrnd {
+      background: #0066ff;
+    }
+
+    .app-icon.advfrnd,
+    .app-icon.uandme {
+      background: #ffffff;
+    }
+
+    .app-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .badge.featured {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+    }
+
+    .badge.new {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+    }
+
+    .badge.love {
+      border-color: rgba(236, 72, 153, 0.45);
+      background: rgba(236, 72, 153, 0.12);
+      color: #f472b6;
+    }
+
+    .app-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .app-tagline {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .app-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 14px;
+      background: rgba(7, 11, 26, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .app-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .app-meta-item strong {
+      color: var(--text-primary);
+    }
+
+    .whats-new-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.06);
+      border-left: 3px solid var(--cyan);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .whats-new-box strong {
+      color: var(--cyan);
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Feature Grid inside each App Card */
+    .features-panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .feature-item {
+      background: rgba(8, 13, 30, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .feature-item-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .feature-emoji {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .feature-item p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Pillars / Why RK Life Tools */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(139, 92, 246, 0.2));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact / Support */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(16, 26, 58, 0.92), rgba(23, 18, 54, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(7, 11, 26, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--cyan);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .app-card {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid,
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-profile-bar {
+        width: 100%;
+        margin-top: -28px;
+        padding: 20px;
+      }
+      .feature-list,
+      .stats-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">RK</span>
+        <span>RK Life Tools</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#mission">Why Us</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+      <a href="#apps" class="btn btn-primary">Explore Apps</a>
+    </div>
+  </header>
+
+  <!-- Hero + Developer Identity -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-banner-wrap">
+          <img src="rk_life_tools_header_4096x2304.jpg" alt="RK Life Tools — AI-powered apps and smart life hacks" onerror="this.style.display='none'" />
+          <div class="hero-banner-overlay"></div>
+        </div>
+
+        <div class="hero-profile-bar">
+          <div class="dev-identity">
+            <div class="dev-avatar" aria-hidden="true">
+              <div class="dev-avatar-inner">RK</div>
+            </div>
+            <div>
+              <div class="dev-eyebrow">✨ Google Play Developer Studio</div>
+              <h1 class="dev-title">RK Life Tools</h1>
+              <p class="dev-promo">
+                AI-powered life hacks and smart tools built to solve real youth challenges and make everyday life easier.
+              </p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="#apps" class="btn btn-primary">Browse All 3 Apps</a>
+            <a href="#support" class="btn btn-ghost">Contact Support</a>
+          </div>
+        </div>
+
+        <!-- Snapshot Stats from Developer Page -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value">3 Apps</span>
+            <span class="stat-label">Published by RK Life Tools</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1.1K+</span>
+            <span class="stat-label">Combined Downloads</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">4.5 ★</span>
+            <span class="stat-label">Top-Rated AI Study App</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">EN + தமிழ்</span>
+            <span class="stat-label">Bilingual AI Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps & Features Section -->
+    <section id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">App Portfolio</div>
+            <h2 class="section-title">Apps &amp; Core Features</h2>
+            <p class="section-sub">
+              Practical, AI-driven Android apps designed for law students, legal advocates, and young adults seeking smarter daily tools and meaningful connections.
+            </p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filter apps by category">
+            <button class="filter-pill active" data-filter="all">All Apps (3)</button>
+            <button class="filter-pill" data-filter="legal">AI &amp; Legal Tech (2)</button>
+            <button class="filter-pill" data-filter="lifestyle">Youth &amp; Lifestyle (1)</button>
+          </div>
+        </div>
+
+        <div class="apps-grid">
+
+          <!-- 1. LawFrndChat -->
+          <article class="app-card" data-category="legal">
+            <div>
+              <div class="app-header">
+                <div class="app-icon lawfrnd">
+                  <img src="rklifetools-assets/lawfrnd-icon.jpg" alt="LawFrndChat official app icon" />
+                </div>
+                <div>
+                  <div class="app-badges">
+                    <span class="badge featured">Featured App</span>
+                    <span class="badge">Education • AI</span>
+                  </div>
+                  <h3 class="app-name">LawFrndChat</h3>
+                </div>
+              </div>
+
+              <p class="app-tagline">
+                Your AI assistant for law exams. Get structured answers, case laws &amp; summaries in seconds.
+              </p>
+
+              <div class="app-meta-row">
+                <div class="app-meta-item">⭐ <strong>4.5</strong> (6 reviews)</div>
+                <div class="app-meta-item">⬇️ <strong>1K+</strong> Downloads</div>
+                <div class="app-meta-item">🛡️ <strong>Rated 3+</strong></div>
+                <div class="app-meta-item">📢 Contains ads</div>
+              </div>
+
+              <div class="whats-new-box">
+                <strong>What's New</strong>
+                Now LawFrndChat can answer directly from your attachments — upload images, question papers, or any PDF notes to study faster.
+              </div>
+
+              <div class="app-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.sslegalaidcenter.lawfrndchat" target="_blank" rel="noopener" class="btn btn-primary">
+                  Get on Google Play ↗
+                </a>
+                <a href="#support" class="btn btn-ghost">App Support</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="features-panel-title">Key Features</div>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">📝</span>
+                    12-Mark Exam Patterns
+                  </div>
+                  <p>Switch between <strong>Pattern (Essay)</strong>, <strong>Chat</strong>, and <strong>Deep Search</strong> modes for exam-ready structured answers.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">📎</span>
+                    Image &amp; PDF Notes Q&amp;A
+                  </div>
+                  <p>Attach photos of question papers, handwritten notes, or PDF textbooks and get instant explanations.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">🌐</span>
+                    Tamil &amp; English AI Modes
+                  </div>
+                  <p>Learn complex legal sections and concepts seamlessly in both <strong>English</strong> and <strong>தமிழ்</strong>.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">⚖️</span>
+                    Case Laws &amp; Summaries
+                  </div>
+                  <p>Quickly reference statutory sections (BNS, IPC, CrPC), tap <em>Summarize Answer</em>, or copy formatted notes.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. AdvFrnd -->
+          <article class="app-card" data-category="legal">
+            <div>
+              <div class="app-header">
+                <div class="app-icon advfrnd">
+                  <img src="rklifetools-assets/advfrnd-icon.jpg" alt="AdvFrnd official app icon" />
+                </div>
+                <div>
+                  <div class="app-badges">
+                    <span class="badge new">New Drafting Suite</span>
+                    <span class="badge">Productivity • Legal</span>
+                  </div>
+                  <h3 class="app-name">AdvFrnd</h3>
+                </div>
+              </div>
+
+              <p class="app-tagline">
+                Advocate Friend — an AI-powered workspace with legal drafting, case management, and client tools for modern advocates.
+              </p>
+
+              <div class="app-meta-row">
+                <div class="app-meta-item">⬇️ <strong>100+</strong> Downloads</div>
+                <div class="app-meta-item">🛡️ <strong>Rated 3+</strong></div>
+                <div class="app-meta-item">🌙 <strong>Dark Pro UI</strong></div>
+              </div>
+
+              <div class="whats-new-box">
+                <strong>What's New</strong>
+                Advocate Friend — Now with Advanced AI Legal Drafting Suite for fast bilingual document generation.
+              </div>
+
+              <div class="app-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.sslegalaidcenter.advfrnd" target="_blank" rel="noopener" class="btn btn-primary">
+                  Get on Google Play ↗
+                </a>
+                <a href="#support" class="btn btn-ghost">App Support</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="features-panel-title">Key Features</div>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">📄</span>
+                    AI Legal Drafting Suite
+                  </div>
+                  <p>Generate structured <strong>Police Complaints (FIR)</strong>, <strong>Bail / Anticipatory Bail</strong> petitions, and <strong>Legal Notices</strong> in minutes.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">🤖</span>
+                    Ask Legally AI Assistant
+                  </div>
+                  <p>Chat with a focused legal AI assistant for quick statutory references, drafting ideas, and procedural clarity.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">🗂️</span>
+                    Case Manager
+                  </div>
+                  <p>Organize active cases, hearing updates, and case numbers in one fast, distraction-free dark interface.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">👥</span>
+                    Client Directory &amp; Bilingual Docs
+                  </div>
+                  <p>Manage client profiles and export drafts in <strong>English</strong> or <strong>Tamil</strong> straight from your phone.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. U&Me - Meaningful -->
+          <article class="app-card" data-category="lifestyle">
+            <div>
+              <div class="app-header">
+                <div class="app-icon uandme">
+                  <img src="rklifetools-assets/uandme-icon.jpg" alt="U&amp;Me - Meaningful official app icon" />
+                </div>
+                <div>
+                  <div class="app-badges">
+                    <span class="badge love">Connect • Feel • Belong</span>
+                    <span class="badge">Lifestyle • 18+</span>
+                  </div>
+                  <h3 class="app-name">U&amp;Me - Meaningful</h3>
+                </div>
+              </div>
+
+              <p class="app-tagline">
+                Meet someone who truly understands you. Built for meaningful relationships based on values and habits — with zero caste or horoscope barriers.
+              </p>
+
+              <div class="app-meta-row">
+                <div class="app-meta-item">💖 <strong>12-Question</strong> Matching</div>
+                <div class="app-meta-item">🔒 <strong>Screenshot</strong> Protected</div>
+                <div class="app-meta-item">🌐 <strong>English &amp; தமிழ்</strong></div>
+              </div>
+
+              <div class="whats-new-box">
+                <strong>Built for Meaningful Connections</strong>
+                No endless swiping or astrology filters — discover compatible matches through real-life scenarios, 60s My Story moments, and privacy-first chat.
+              </div>
+
+              <div class="app-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.uandme.app" target="_blank" rel="noopener" class="btn btn-primary">
+                  Get on Google Play ↗
+                </a>
+                <a href="#support" class="btn btn-ghost">App Support</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="features-panel-title">Key Features</div>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">📋</span>
+                    12 Compatibility Questions
+                  </div>
+                  <p>Match on how you communicate, care, and live day-to-day using psychology-inspired lifestyle scenarios.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">❤️</span>
+                    No Caste or Horoscope
+                  </div>
+                  <p>Zero religion, caste, or horoscope barriers — connect purely on shared values and future dreams.</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">📸</span>
+                    My Story &amp; Kaamaa Guide
+                  </div>
+                  <p>Share 60-second story moments, explore relationship guidance, and enjoy intentional chats (10 daily messages cap).</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-item-head">
+                    <span class="feature-emoji">🛡️</span>
+                    Privacy &amp; Safety First
+                  </div>
+                  <p>Screenshot-protected screens, hide-profile toggle anytime, and optional family sharing only when you choose.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission / Why RK Life Tools -->
+    <section id="mission">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Our Approach</div>
+            <h2 class="section-title">Why RK Life Tools?</h2>
+            <p class="section-sub">
+              Every app starts with a real friction point faced by youth, students, and young professionals — solved with thoughtful AI and simple design.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🧠</div>
+            <h3>Practical AI Hacks</h3>
+            <p>Turn hours of exam prep, legal drafting, or searching into structured answers within seconds.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🚀</div>
+            <h3>Youth-First Focus</h3>
+            <p>Designed around real student, early-career, and modern relationship challenges without clutter.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🗣️</div>
+            <h3>Tamil &amp; English Ready</h3>
+            <p>Accessible regional-language support alongside English so ideas and law are easy to grasp.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🔐</div>
+            <h3>Respectful &amp; Private</h3>
+            <p>Clear controls, safe boundaries, and privacy-conscious UX built into every release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Contact -->
+    <section id="support">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="section-kicker">Developer Support</div>
+            <h2 class="section-title">Need help or have an idea?</h2>
+            <p class="section-sub">
+              Reach out to <strong>RK Life Tools</strong> for app support, feature feedback, or collaboration.
+            </p>
+          </div>
+
+          <div class="contact-items">
+            <a href="mailto:sslegalaidcenter@gmail.com" class="contact-chip">
+              <span>✉️</span>
+              <span>sslegalaidcenter@gmail.com</span>
+            </a>
+            <a href="tel:+919597951102" class="contact-chip">
+              <span>📞</span>
+              <span>+91 95979 51102</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <strong>RK Life Tools</strong> — AI-powered life hacks &amp; smart tools.</span>
+      <span>LawFrndChat • AdvFrnd • U&amp;Me - Meaningful</span>
+    </div>
+  </footer>
+
+  <script>
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.app-card');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
